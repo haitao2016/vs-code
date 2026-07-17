@@ -1,0 +1,236 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) AI Code. All rights reserved.
+ *  Licensed under the MIT License.
+ *--------------------------------------------------------------------------------------------*/
+
+/* [AI Editor] AI feature styles */
+
+/* Model picker button in chat input */
+.ai-model-picker {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 8px;
+	cursor: pointer;
+	border-radius: 4px;
+	font-size: 11px;
+	opacity: 0.85;
+}
+
+.ai-model-picker:hover {
+	opacity: 1;
+	background-color: var(--vscode-toolbar-hoverBackground);
+}
+
+.ai-model-picker .codicon {
+	font-size: 12px;
+}
+
+.ai-model-picker-label {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 120px;
+}
+
+/* AI status indicator */
+.ai-status-indicator {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+}
+
+.ai-status-indicator .dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.ai-status-indicator.connected .dot {
+	background-color: var(--vscode-testing-iconPassed);
+}
+
+.ai-status-indicator.disconnected .dot {
+	background-color: var(--vscode-testing-iconFailed);
+}
+
+.ai-status-indicator.checking .dot {
+	background-color: var(--vscode-testing-iconQueued);
+	animation: ai-pulse 1.5s ease-in-out infinite;
+}
+
+.ai-status-indicator.error .dot {
+	background-color: var(--vscode-errorForeground);
+}
+
+@keyframes ai-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+
+/* Inline edit widget */
+.ai-inline-edit-widget {
+	position: absolute;
+	z-index: 100;
+	background-color: var(--vscode-editor-background);
+	border: 1px solid var(--vscode-widget-border);
+	border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+	padding: 8px;
+	min-width: 300px;
+	max-width: 500px;
+}
+
+.ai-inline-edit-input {
+	width: 100%;
+	min-height: 60px;
+	max-height: 200px;
+	resize: vertical;
+	background-color: var(--vscode-input-background);
+	color: var(--vscode-input-foreground);
+	border: 1px solid var(--vscode-input-border);
+	border-radius: 4px;
+	padding: 6px 8px;
+	font-family: var(--vscode-editor-font-family);
+	font-size: var(--vscode-editor-font-size);
+}
+
+.ai-inline-edit-input:focus {
+	outline: 1px solid var(--vscode-focusBorder);
+	border-color: var(--vscode-focusBorder);
+}
+
+.ai-inline-edit-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 6px;
+	gap: 4px;
+}
+
+.ai-inline-edit-actions {
+	display: flex;
+	gap: 4px;
+}
+
+/* Completion status */
+.ai-completion-status {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--vscode-descriptionForeground);
+	font-size: 11px;
+}
+
+/* Diff review overlay */
+.ai-diff-review-overlay {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 50;
+	display: flex;
+	gap: 4px;
+	padding: 4px 8px;
+	background-color: var(--vscode-editor-background);
+	border-bottom-left-radius: 4px;
+	border: 1px solid var(--vscode-widget-border);
+	border-top: none;
+	border-right: none;
+}
+
+/* Agent mode indicator */
+.ai-agent-mode-indicator {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px;
+	border-radius: 4px;
+	background-color: var(--vscode-badge-background);
+	color: var(--vscode-badge-foreground);
+	font-size: 11px;
+}
+
+/* Indexing progress */
+.ai-indexing-progress {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 8px;
+	font-size: 11px;
+	color: var(--vscode-descriptionForeground);
+}
+
+.ai-indexing-progress .progress-bar {
+	width: 60px;
+	height: 4px;
+	background-color: var(--vscode-progressBar-background);
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.ai-indexing-progress .progress-bar-fill {
+	height: 100%;
+	background-color: var(--vscode-progressBar-activeForeground);
+	transition: width 0.3s ease;
+}
+
+/* Chat welcome */
+.ai-chat-welcome {
+	padding: 16px;
+	text-align: center;
+}
+
+.ai-chat-welcome .title {
+	font-size: 18px;
+	font-weight: 600;
+	margin-bottom: 8px;
+	color: var(--vscode-foreground);
+}
+
+.ai-chat-welcome .subtitle {
+	font-size: 13px;
+	color: var(--vscode-descriptionForeground);
+	margin-bottom: 16px;
+}
+
+.ai-chat-welcome .suggestions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.ai-chat-welcome .suggestion-item {
+	padding: 8px 12px;
+	border: 1px solid var(--vscode-widget-border);
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 13px;
+	text-align: left;
+}
+
+.ai-chat-welcome .suggestion-item:hover {
+	background-color: var(--vscode-list-hoverBackground);
+}
+
+/* Inline edit diff decorations */
+.ai-inline-edit-diff-added {
+	background-color: rgba(0, 255, 0, 0.12);
+	border-left: 3px solid var(--vscode-diffEditor-insertedTextBorder, rgba(0, 255, 0, 0.4));
+}
+
+.ai-inline-edit-diff-removed {
+	background-color: rgba(255, 0, 0, 0.12);
+	border-left: 3px solid var(--vscode-diffEditor-removedTextBorder, rgba(255, 0, 0, 0.4));
+	text-decoration: line-through;
+	opacity: 0.7;
+}
+
+.ai-inline-edit-diff-added-text {
+	color: var(--vscode-diffEditor-insertedText, #4ec9b0);
+}
+
+.ai-inline-edit-diff-removed-text {
+	color: var(--vscode-diffEditor-removedText, #f48771);
+}
